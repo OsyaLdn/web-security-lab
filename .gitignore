@@ -1,0 +1,22 @@
+stolen_auth_data.txt
+stolen_cookies.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Logs
+*.log
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Docker overrides (local only)
+docker-compose.override.yml

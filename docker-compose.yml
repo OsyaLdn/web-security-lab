@@ -1,0 +1,50 @@
+# Lab Environment for Web Application Security
+# Run: docker compose up -d
+# DVWA: http://localhost:4280 (login: admin / password)
+# WebGoat: http://localhost:8090/WebGoat (8090 avoids conflict with Burp proxy on 8080)
+
+volumes:
+  dvwa_data:
+
+networks:
+  lab:
+
+services:
+  dvwa-db:
+    image: mariadb:10
+    container_name: dvwa-db
+    environment:
+      MYSQL_ROOT_PASSWORD: dvwa
+      MYSQL_DATABASE: dvwa
+      MYSQL_USER: dvwa
+      MYSQL_PASSWORD: p@ssw0rd
+    volumes:
+      - dvwa_data:/var/lib/mysql
+    networks:
+      - lab
+    restart: unless-stopped
+
+  dvwa:
+    image: ghcr.io/digininja/dvwa:latest
+    container_name: dvwa
+    depends_on:
+      - dvwa-db
+    environment:
+      DB_SERVER: dvwa-db
+    ports:
+      - "4280:80"
+    networks:
+      - lab
+    restart: unless-stopped
+
+  webgoat:
+    image: webgoat/webgoat
+    container_name: webgoat
+    ports:
+      - "8090:8080"
+      - "9090:9090"
+    environment:
+      TZ: Europe/Kyiv
+    networks:
+      - lab
+    restart: unless-stopped

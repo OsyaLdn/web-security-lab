@@ -1,0 +1,26 @@
+{
+  "name": "web-security-lab",
+  "version": "1.0.0",
+  "description": "Educational web security lab environment for learning XSS, SQL Injection, and HTTP interception",
+  "type": "module",
+  "main": "cookie_logger.js",
+  "scripts": {
+    "logger": "node cookie_logger.js",
+    "up": "docker compose up -d",
+    "down": "docker compose down",
+    "logs": "docker compose logs -f"
+  },
+  "keywords": [
+    "security",
+    "xss",
+    "sql-injection",
+    "dvwa",
+    "webgoat",
+    "educational"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
